@@ -16,7 +16,7 @@ const paths = {
   htmlWatch: 'src/**/*.html',
   stylesEntry: fs.existsSync('src/main/main.scss')
     ? 'src/main/main.scss'
-    : 'src/Scss/main.scss',
+    : 'src/scss/main.scss',
   stylesWatch: 'src/**/*.scss',
   scriptsEntry: fs.existsSync('src/main/main.ts')
     ? 'src/main/main.ts'
@@ -50,7 +50,7 @@ function styles() {
     .src(paths.stylesEntry)
     .pipe(
       sass({
-        includePaths: ['src', 'src/main', 'src/Scss']
+        includePaths: ['src', 'src/main', 'src/scss']
       }).on('error', sass.logError)
     )
     .pipe(gulp.dest(path.join(outputDirectory, 'css')))
