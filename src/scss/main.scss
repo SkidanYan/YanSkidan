@@ -1,0 +1,12 @@
+@use './helpers/index';
+@use 'fonts';
+@use 'global';
+@use 'normalize';
+@use 'utils';
+@use 'variables';
+
+@use './blocks/point';
+
+@use '../header/header';
+@use '../main/main';
+@use '../footer/footer';

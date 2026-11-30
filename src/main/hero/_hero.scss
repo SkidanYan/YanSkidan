@@ -1,0 +1,132 @@
+@use '../scss/helpers' as *;
+
+.hero{
+  background-color: var(--color-gray-10);
+
+  &__content {
+    display: grid;
+    min-height: var(--block-min-height);
+    grid-template-rows: auto 1fr;
+    
+    
+  }
+
+  &__header{
+    padding-top: rem(80);
+  }
+
+  &__badge{
+    display: flex;
+    justify-self: start;
+    flex-direction: column;
+    row-gap: 0;
+    border: rem(1) solid var(--color-dark-10);
+    text-align: center;
+    border-radius: rem(8);
+    
+
+    &-top{
+      border-bottom: rem(1) solid var(--color-dark-10);
+      padding: rem(3) rem(10);
+      font-size: rem(16);
+      font-weight: 500;
+    }
+
+    &-bottom{
+      display: flex;
+      flex-direction: column;
+      padding-top: rem(2);
+      padding-bottom: rem(10);
+    }
+    &-value{
+      font-size: rem(20);
+      font-weight: 700;
+    }
+    &-meta{
+      font-size: rem(14);
+    }
+  }
+
+  &__main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    //padding-top: clamp(rem(40), calc(var(--hero-min-height) * 0.12), rem(160));
+    min-height: auto;
+    align-self: stretch;
+  }
+
+  &__text-container {
+    display: flex;
+    flex-direction: column-reverse;
+    row-gap: rem(1);
+    align-items: center;
+  }
+
+  &__description{
+    display: flex;
+    align-items: center;
+    column-gap: fluid(12 , 8);
+
+    
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: fluid(70, 30);
+  }
+
+  &__logo-item {
+    display: inline-flex;
+    align-items: center;
+    column-gap: fluid(12, 6);
+  }
+
+  &__logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    @include square(rem(26));
+    border-radius: 50%;
+    background-color: var(--color-dark-10);
+    color: var(--color-white);
+    font-size: rem(10);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+
+    @include laptop{
+      @include square(rem(22));
+      font-size: rem(8);
+    }
+
+    @include mobile{
+      @include square(rem(18));
+      font-size: rem(7);
+    }
+  }
+
+  &__logo-description {
+    margin: 0;
+    font-size: fluid(20, 14);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #111111;
+
+    text-decoration: underline;
+    text-decoration-thickness: rem(1.5);
+    text-underline-offset: rem(6);
+    text-decoration-color: var(--color-gray-20);
+
+    @include mobile {
+      text-decoration-thickness: rem(1);
+      text-underline-offset: rem(4);
+    }
+  }
+
+  
+}

@@ -1,0 +1,86 @@
+@use 'helpers' as *;
+
+
+html{
+  &.is-lock{
+    overflow: hidden;
+  }
+}
+
+//body
+body{
+  @include fluid-text(18, 14);
+  font-family: var(--font-family);
+  color: var(--color-dark-10);
+  //background
+  background-color: var(--color-light);
+
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.03em;
+}
+
+main{
+  flex-grow: 1;
+}
+
+//headings
+h1, 
+h2,
+h3,
+h4,
+h5,
+h6{
+  color: var(--color-dark-10);
+  font-weight: 600;
+}
+
+//headings size
+h1{
+  @include fluid-text(160, 34);
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+h2{
+  @include fluid-text(48, 28);
+  letter-spacing: normal;
+}
+h3{
+  @include fluid-text(30, 20);
+}
+h4, .h4{
+  @include fluid-text(26, 20);
+}
+h5{
+  @include fluid-text(28, 18);
+}
+h6, .h6{
+  @include fluid-text(18, 16);
+}
+
+//animation
+a,
+button,
+label,
+input,
+textarea,
+svg *{
+  transition-duration: var(--transition-duration);
+}
+
+//link
+a{
+  color: inherit;
+  text-decoration: none;
+
+  @include hover{
+    color: var(--color-gray-30);
+  }
+
+  :focus-visible {
+    outline: rem(2) dashed var(--color-white);
+    outline-offset: rem(4);
+    transition-duration: 0s !important;
+  }
+}
+

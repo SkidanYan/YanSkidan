@@ -1,0 +1,91 @@
+@use '../scss/helpers' as *;
+
+.footer{
+  
+  &__inner{
+    display: flex;
+    flex-direction: column;
+    min-height: var(--block-min-height);
+  }
+  &__top{
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(50, 20);
+    padding-bottom: fluid(70, 30);
+    
+    background-image: radial-gradient(
+      circle at center,
+      var(--color-dark-10) rem(0.65),
+      transparent rem(0.75)
+    );
+    background-position: left bottom;
+    background-size: rem(10) rem(1.3);
+    background-repeat: repeat-x;
+  }
+
+  &__grid{
+    display: flex;
+    column-gap: fluid(230, 80);
+
+    @include tablet{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: rem(8);
+    }
+  }
+
+  &__logo{
+    @include fluid-text(22, 18);
+    font-weight: 700;
+  }
+
+  &__menu{
+    @include fluid-text(16, 14);
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(12);
+
+    @include laptop{
+      row-gap: rem(8);
+    }
+  }
+
+  &__bottom{
+    @include fluid-text(16, 14);
+
+    display: flex;
+    justify-content: space-between;
+    padding-block: fluid(40, 20);
+
+    @include tablet{
+      flex-direction: column;
+      justify-content: baseline;
+      align-items: center;
+      row-gap: rem(8);
+    }
+  }
+
+  &__copy,
+  &__soc1al{
+    display: flex;
+    column-gap: fluid(35, 10);
+  }
+
+  &__copy{
+
+    &-item{
+      &:not(:first-child){
+        display: none;
+      }
+    }
+  }
+
+  &__soc1al{
+    &-label{
+      font-weight: 600;
+    }
+  }
+
+}

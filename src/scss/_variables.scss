@@ -1,0 +1,43 @@
+@use 'helpers' as *;
+
+:root{
+
+  //absolute colors
+  --color-white: #fff;
+  --color-black: #000;
+
+  --color-light: #f8f8f8;
+
+  //
+  --color-gray-10: #E9E9E9;
+  --color-gray-20: #B5B5B5;
+  --color-gray-30: #5A5A5A;
+
+  --color-dark-10: #222222;
+
+  //font
+  --font-family: 'Inter', sans-serif;
+
+
+  //animation
+  --transit-duration: 0.2s;
+
+  //container
+  --container-width: #{rem(1600)};
+  --container-padding-x: #{rem(16)};
+
+  @include minipc{
+    --container-width: #{rem(1450)};
+  }
+
+  @include laptop{
+    --container-width: #{rem(1280)};
+  }
+  
+
+  //border
+  --border: #{rem(1)} solid var(--color-gray-20);
+
+  --header-height: 72px;
+  --block-min-height: calc(100svh - var(--header-height));
+}

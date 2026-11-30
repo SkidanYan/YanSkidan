@@ -1,0 +1,163 @@
+@use '../scss/helpers' as *;
+
+.header{
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  animation-name: scrolling-header;
+  animation-fill-mode: both;
+  animation-timeline: scroll();
+  animation-range: rem(100) rem(200);
+  background-color: var(--color-gray-10);
+
+  @keyframes scrolling-header{
+    to{
+      box-shadow: 0 0 1rem 0 var(--color-dark-10);
+    }
+  }
+
+  border-bottom: var(--border);
+  &__container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: fluid(10, 8);
+
+    @include tablet{
+      padding-block: rem(15);
+    }
+    
+  }
+
+  &__person{
+    display: flex;
+    align-items: center;
+    column-gap: rem(10);
+    &-logo{
+      @include fluid-text(22, 16);
+      font-weight: 700;
+
+    }
+    &-name{
+      @include fluid-text(18, 14);
+      font-weight: 500;
+    }
+  }
+
+  &__overlay{
+    @include tablet-above{
+      display: contents;
+    }
+
+    @include tablet{
+      position: fixed;
+      inset: 0;
+      padding: 1rem;
+      background-color: var(--color-gray-10);
+      display: flex;
+      flex-direction: column;
+      row-gap: rem(40);
+      transition-duration: var(--transit-duration);
+      justify-content: center;
+      font-size: rem(18);
+
+
+      &:not(.is-active){
+        @include hide;
+        translate: 100%;
+      }
+    }
+  }
+
+  &__navigation{
+    
+    &-list{
+      display: flex;
+      align-items: center;
+      column-gap: rem(50);
+      @include tablet{
+        flex-direction: column;
+        row-gap: rem(30);
+      }
+    }
+
+    &-item{
+      @include tablet{
+        &:has(.header__navigation-point){
+          display: none;
+        }
+      }
+    }
+
+    &-link{
+      @include fluid-text(18, 14);
+      font-weight: 500;
+      @include tablet{
+        font-size: rem(24);
+      }
+    }
+
+    
+  }
+
+  &__contact{
+    @include fluid-text(16, 14);
+    
+    color: var(--color-white);
+    background-color: var(--color-dark-10);
+    padding: rem(8) rem(14);
+    border-radius: rem(12);
+    justify-content: center;
+    white-space: nowrap;
+
+    @include tablet{
+      width: 80%;
+      align-self: center;
+    }
+
+    @include hover{
+      color: var(--color-white);
+    }
+  }
+
+  &__burger{
+    @include tablet-above{
+      @include visually-hidden;
+    }
+    @include tablet{
+      @include square(rem(34));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      &.is-active{
+        
+        .header__burger-line{
+          &:first-child{
+            rotate: 45deg;
+            transform-origin: 0;
+            translate: 0.29em 0.24em;
+          }
+          &:nth-child(2){
+            rotate: -45deg;
+          }
+          &:last-child{
+            width: 0;
+          }
+        }
+      }
+      
+      &-line{
+        display: block;
+        width: 100%;
+        height: rem(2);
+        background-color: var(--color-dark-10);
+        transition-duration: var(--transit-duration);
+        &:last-child{
+          width: 55%;
+          align-self: end;
+        }
+      }
+    }
+  }
+}
